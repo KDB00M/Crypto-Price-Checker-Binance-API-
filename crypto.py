@@ -2,21 +2,22 @@ import requests
 class BinanceClient:
     def __init__(self):
         self.url ="https://api.binance.com/api/v3/ticker/price?"
-        self.crypto_name = ""
-    def value_input(self):
-        self.crypto_name =(input("Enter cryptocurrency symbol (e.g. BTC, ETH): ")).upper() + "USDT"
-        print(self.crypto_name)
-    def send_request(self):
+    def send_request(self,crypto_name):
+        crypto_name = crypto_name.upper()
         try:
-            response = requests.get(self.url + "symbol=" + self.crypto_name).json()
+            response = requests.get(self.url + "symbol=" + crypto_name + "USDT").json()
             if "code" in response:
-                print("Error: Invalid cryptocurrency symbol.")
+                return "Error: Invalid cryptocurrency symbol"
             else:
-                print(f"Current price for {self.crypto_name}: ${response['price']}")
+                return f"Current price for {crypto_name}: ${response['price']}"
         except requests.exceptions.ConnectionError:
-            print("Error: Network connection problem. Please check your internet connection.")
+            return "Error: Network connection problem. Please check your internet connection."
 if __name__ == "__main__":
     client = BinanceClient()
-    client.value_input()
-    client.send_request()
+    while True:
+        coin = input("If you want to stop,write 'exit'; Enter cryptocurrency symbol:")
+        if coin.lower() == "exit":
+            break
+        else:
+            print(client.send_request(coin))
 
