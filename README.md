@@ -1,31 +1,39 @@
 # Crypto Price Checker (Binance API)
-A simple Python CLI application built with Object-Oriented Programming (OOP) to fetch real-time cryptocurrency prices using the public Binance REST API.
+
+A Python CLI application and Telegram bot built with Object-Oriented Programming (OOP) to fetch real-time cryptocurrency prices using the public Binance REST API.
 
 ## Features
 - Fetches real-time market price for any cryptocurrency paired with USDT.
+- Two interfaces: a Telegram bot powered by `aiogram 3` and a continuous interactive CLI prompt (type `exit` to quit).
+- Interactive reply keyboard in Telegram for quick coin selection (`BTC`, `ETH`, `SOL`, `BNB`, `DOGE`) with an input field placeholder.
 - Case-insensitive user input validation.
-- Double-level error handling: catches both network issues (`ConnectionError`) and invalid symbol responses from Binance API.
-- Added continuous interactive prompt allowing users to query multiple cryptocurrencies until typing `'exit'`.
-- Refactored `BinanceClient` to decouple business logic from user interface (UI), returning structured response strings instead of internal printing.
+- Double-level error handling: catches both network issues (`ConnectionError`) and invalid symbol responses from the Binance API.
+- Decoupled architecture: `BinanceClient` in `crypto.py` handles API logic and returns structured response strings, separated from the bot interface in `bot.py`.
 
 ## Requirements
 - Python 3.x
-- `requests` library
+- `requests`
+- `aiogram` (for the Telegram bot)
+- `python-dotenv` (for the Telegram bot)
 
 ## Installation & Setup
 1. Clone the repository:
    ```bash
-   git clone https://github.com/your-username/crypto-price-checker.git
-   cd crypto-price-checker
+   git clone [https://github.com/KDB00M/Crypto-Price-Checker-Binance-API-.git](https://github.com/KDB00M/Crypto-Price-Checker-Binance-API-.git)
+   cd Crypto-Price-Checker-Binance-API-
    ```
 2. Install dependencies:
    ```bash
-   pip install requests
+   pip install requests aiogram python-dotenv
    ```
-3. Run the script:
-   ```bash
-   python main.py
-   ```
- 
+3. Run the application:
+   - **Telegram bot:**
+     ```bash
+     python bot.py
+     ```
+   - **CLI mode:**
+     ```bash
+     python crypto.py
+     ```
    
 
